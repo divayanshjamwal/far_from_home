@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXA Campus — Connect. Study. Order. Dive In.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dedicated Full-Screen Login Page (FarFromHome-inspired clean card) -->
+  <section id="login-page" class="login-page hidden" aria-label="Sign in to NEXA Campus">
+    <div class="login-card">
+      <div class="login-brand-row">
+        <div class="login-brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 10.5L12 3.5L21 10.5V19.5C21 20.33 20.33 21 19.5 21H4.5C3.67 21 3 20.33 3 19.5V10.5Z" fill="#FFFFFF"/>
+            <path d="M12 16.6C12 16.6 8.5 14.3 8.5 11.9C8.5 10.8 9.35 10 10.35 10C11.05 10 11.65 10.4 12 10.95C12.35 10.4 12.95 10 13.65 10C14.65 10 15.5 10.8 15.5 11.9C15.5 14.3 12 16.6 12 16.6Z" fill="#9E3B0E"/>
+          </svg>
+        </div>
+        <div>
+          <strong class="login-brand-title">NEXA Campus</strong>
+          <span class="login-brand-sub">Campus Food, Study &amp; Friends</span>
+        </div>
+      </div>
+
+      <h1 class="login-heading">Welcome Back</h1>
+      <p class="login-desc">Login with your Email ID to order campus meals and connect with friends.</p>
+
+      <form id="login-page-form" class="login-form">
+        <div class="login-field">
+          <label for="login-page-email">Email ID</label>
+          <input id="login-page-email" type="email" name="email" placeholder="Enter your email ID" required autocomplete="email" />
+        </div>
+
+        <label class="login-remember">
+          <input type="checkbox" id="login-remember-checkbox" checked />
+          <span>Remember me on this browser</span>
+        </label>
+
+        <button type="submit" class="login-submit-btn">Login to Continue</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" data-view="home" aria-label="NEXA Campus Home">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="9" fill="#F2E852"/>
+              <path d="M8 23V9L16 18.5L24 9V23" stroke="#0B0C0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>NEXA</strong>
+            <small>CAMPUS SUPER-APP</small>
+          </span>
+        </button>
+
+        <nav class="nav-pills" aria-label="Primary navigation">
+          <button class="nav-pill active" data-view="home">Discover</button>
+          <button class="nav-pill" data-view="chat">
+            1-on-1 Chat <span class="pill-count yellow" id="nav-dm-unread">1</span>
+          </button>
+          <button class="nav-pill" data-view="circles">
+            Circles <span class="pill-count" id="nav-circles-count">6</span>
+          </button>
+          <button class="nav-pill" data-view="befriend">
+            Befriend <span class="pill-count yellow" id="nav-befriend-count">6</span>
+          </button>
+          <button class="nav-pill" data-view="study">StudyBuddy</button>
+          <button class="nav-pill" data-view="food">
+            Canteen <span class="pill-count green" id="nav-cart-count">0</span>
+          </button>
+          <button class="nav-pill" data-view="map">Campus Map</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="btn-icon-pill" id="open-chat-drawer-btn" title="Quick Circle &amp; DM Drawer">
+            <span class="dot-live"></span>
+            <span>Quick Chat</span>
+            <span class="pill-count yellow" id="nav-unread-count">1</span>
+          </button>
+          <button class="user-pill" id="open-profile-btn" title="Switch Account or Edit Profile">
+            <span class="user-avatar-sm" id="topbar-user-avatar">EB</span>
+            <span class="user-name-sm" id="topbar-user-name">Elizabeth</span>
+            <span style="font-size:0.7rem;color:var(--ink-muted);">▾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Root -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark-text">NEXA<span>.campus</span></span>
+          <p>Chats, meetups, study rooms, secret spots, and skip-the-line canteen pre-orders — everything that keeps your campus alive.</p>
+        </div>
+        <div class="footer-links">
+          <button data-view="circles">Student Circles</button>
+          <button data-view="study">StudyBuddy Rooms</button>
+          <button data-view="food">Cantify &amp; Foodlancer</button>
+          <button data-view="map">Live Campus Map</button>
+        </div>
+        <div class="footer-meta">
+          <span class="status-chip"><span class="dot-live"></span> Campus Live Feed Active</span>
+          <small>Built for students · 90+ universities · 152K+ active members</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button class="mob-btn active" data-view="home"><span>✦</span><small>Home</small></button>
+      <button class="mob-btn" data-view="chat"><span>💬</span><small>Chat</small></button>
+      <button class="mob-btn" data-view="circles"><span>◎</span><small>Circles</small></button>
+      <button class="mob-btn" data-view="befriend"><span>⚡</span><small>Befriend</small></button>
+      <button class="mob-btn" data-view="food"><span>◈</span><small>Canteen</small></button>
+      <button class="mob-btn" data-view="map"><span>⌖</span><small>Map</small></button>
+    </nav>
+  </div>
+
+  <!-- Slide-Over Campus Chat & Circle Drawer -->
+  <aside id="chat-drawer" class="drawer-backdrop hidden" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">REAL-TIME CAMPUS TALK</span>
+          <h3>Messages &amp; Circles</h3>
+        </div>
+        <button class="close-btn" id="close-chat-drawer-btn" aria-label="Close chat drawer">✕</button>
+      </div>
+      <div class="drawer-tabs" id="chat-thread-tabs"></div>
+      <div class="drawer-messages" id="chat-messages-list"></div>
+      <form class="drawer-input-row" id="chat-send-form">
+        <input type="text" id="chat-message-input" placeholder="Message your circle or match..." autocomplete="off" />
+        <button type="submit" class="btn btn-yellow">Send</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Generic Interactive Modal (Profile / Checkout / Order Confirmed / Study Room / Pin Drop) -->
+  <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="app-modal-body"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

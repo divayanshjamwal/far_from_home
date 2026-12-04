@@ -1,0 +1,10 @@
+{
+  "name": "nexa-campus",
+  "version": "1.0.0",
+  "description": "NEXA Campus — Dark & Neon-Yellow All-in-One Student Social, StudyBuddy, Campus Map & Canteen Pre-Order Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
